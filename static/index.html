@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AERO-SENSE // Industrial Predictive Maintenance & Digital Twin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-icon">⚙️</div>
+      <div>
+        <h1 class="brand-title">AERO-SENSE INDUSTRIAL PREDICTIVE MAINTENANCE</h1>
+        <p class="brand-subtitle">C-MAPSS Telemetry Degradation Engine & Digital Twin</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <div class="model-pill" id="model-pill">XGBOOST DUAL-TASK</div>
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        <span>ENGINE READY : LOCALHOST</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="tab-diagnostic">
+      <span>🔬</span> Real-Time Diagnostic Studio
+    </button>
+    <button class="tab-btn" data-tab="tab-fleet">
+      <span>🏭</span> Fleet Digital Twin Explorer
+    </button>
+    <button class="tab-btn" data-tab="tab-batch">
+      <span>⚡</span> Batch Telemetry Scoring
+    </button>
+    <button class="tab-btn" data-tab="tab-benchmarks">
+      <span>📊</span> Model Benchmark & Metrics
+    </button>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- ==================== TAB 1: REAL-TIME DIAGNOSTIC STUDIO ==================== -->
+    <section id="tab-diagnostic" class="tab-content active">
+      
+      <!-- Quick Presets Selector -->
+      <div class="presets-container">
+        <div class="presets-title">
+          <span>⚡</span> Quick Load Machine Failure Operating Scenarios:
+        </div>
+        <div class="preset-buttons-grid" id="presets-grid">
+          <button class="preset-btn active" data-preset="nominal">🟢 Nominal / Steady-State Baseline</button>
+          <button class="preset-btn" data-preset="bearing_spalling">⚠️ Bearing Inner Race Spalling</button>
+          <button class="preset-btn" data-preset="thermal_breakdown">🔥 Thermal / Lubrication Failure</button>
+          <button class="preset-btn" data-preset="hydraulic_cavitation">💧 Hydraulic Cavitation & Loss</button>
+          <button class="preset-btn" data-preset="critical_failure">🔴 Critical End-of-Life State</button>
+        </div>
+      </div>
+
+      <!-- Diagnostic Grid -->
+      <div class="diagnostic-grid">
+        
+        <!-- Left: Telemetry Controls & Sliders -->
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="card-title"><span>🎛️</span> Multi-Sensor Telemetry Controls</h2>
+            <span class="card-badge" id="telemetry-mode-badge">LIVE SIMULATOR</span>
+          </div>
+
+          <form id="telemetry-form" onsubmit="event.preventDefault();">
+            
+            <!-- RPM -->
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="slider-rpm">Spindle Rotational Speed</label>
+                <span class="slider-value-badge" id="val-rpm">2980 RPM</span>
+              </div>
+              <input type="range" id="slider-rpm" min="1500" max="4500" step="10" value="2980">
+            </div>
+
+            <!-- Vibration X -->
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="slider-vib-x">Horizontal Vibration (X-Axis)</label>
+                <span class="slider-value-badge" id="val-vib-x">1.85 g</span>
+              </div>
+              <input type="range" id="slider-vib-x" min="0.10" max="6.00" step="0.05" value="1.85">
+            </div>
+
+            <!-- Vibration Y -->
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="slider-vib-y">Vertical Vibration (Y-Axis)</label>
+                <span class="slider-value-badge" id="val-vib-y">1.72 g</span>
+              </div>
+              <input type="range" id="slider-vib-y" min="0.10" max="6.00" step="0.05" value="1.72">
+            </div>
+
+            <!-- Temperature -->
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="slider-temp">Casing & Bearing Temperature</label>
+                <span class="slider-value-badge" id="val-temp">74.5 °C</span>
+              </div>
+              <input type="range" id="slider-temp" min="30.0" max="140.0" step="0.5" value="74.5">
+            </div>
+
+            <!-- Hydraulic Pressure -->
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="slider-pressure">Hydraulic Circuit Pressure</label>
+                <span class="slider-value-badge" id="val-pressure">112.0 bar</span>
+              </div>
+              <input type="range" id="slider-pressure" min="20.0" max="180.0" step="1.0" value="112.0">
+            </div>
+
+            <!-- Motor Current -->
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="slider-current">Motor Drive Stator Current</label>
+                <span class="slider-value-badge" id="val-current">21.4 A</span>
+              </div>
+              <input type="range" id="slider-current" min="5.0" max="55.0" step="0.2" value="21.4">
+            </div>
+
+            <!-- Acoustic Emission -->
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="slider-acoustic">Ultrasonic Acoustic Emission</label>
+                <span class="slider-value-badge" id="val-acoustic">62.0 dB</span>
+              </div>
+              <input type="range" id="slider-acoustic" min="20.0" max="110.0" step="0.5" value="62.0">
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Right: Real-time ML Inference Output -->
+        <div class="results-column">
+          
+          <!-- RUL Banner -->
+          <div class="rul-hero-card">
+            <div class="rul-info">
+              <span class="rul-label">Estimated Remaining Useful Life</span>
+              <div class="rul-number">
+                <span id="rul-value">--</span>
+                <span class="rul-unit">Cycles</span>
+              </div>
+              <div class="rul-hours">
+                ≈ <span id="rul-hours-value">--</span> Remaining Operating Hours
+              </div>
+            </div>
+
+            <!-- Circular Gauge -->
+            <div class="gauge-container">
+              <svg class="gauge-svg" width="130" height="130" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                <circle id="gauge-circle" class="gauge-progress" cx="60" cy="60" r="50" stroke-dasharray="314.15" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="gauge-inner-text">
+                <div class="gauge-pct" id="risk-score-pct">0%</div>
+                <div class="gauge-label">Wear Index</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Health Status Card -->
+          <div class="health-status-box" id="health-box">
+            <div style="font-size: 1.8rem;" id="health-icon">🟢</div>
+            <div>
+              <div class="health-status-title" id="health-title">HEALTHY / NOMINAL</div>
+              <div class="health-status-desc" id="health-desc">Equipment is operating within baseline parameters.</div>
+            </div>
+          </div>
+
+          <!-- Fault Classification Breakdown -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h2 class="card-title"><span>🧠</span> Diagnostic Fault Pattern Identification</h2>
+              <span class="card-badge" id="primary-fault-badge">HEALTHY</span>
+            </div>
+
+            <div id="fault-bars-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Physics Ratios Mini Grid -->
+          <div class="stats-grid" style="margin-bottom: 0;">
+            <div class="stat-box">
+              <div class="stat-label">Vibration Vector Magnitude</div>
+              <div class="stat-val" id="val-vib-mag">-- g</div>
+              <div class="stat-sub">√(X² + Y²) Composite</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Thermal / Current Ratio</div>
+              <div class="stat-val" id="val-thermal-ratio">--</div>
+              <div class="stat-sub">°C per Ampere Draw</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: FLEET DIGITAL TWIN EXPLORER ==================== -->
+    <section id="tab-fleet" class="tab-content">
+      
+      <div class="glass-card" style="margin-bottom: 24px;">
+        <div class="fleet-grid-toolbar">
+          <div>
+            <h2 class="card-title" style="margin-bottom: 4px;"><span>🏭</span> Industrial Fleet Telemetry & Asset Digital Twin</h2>
+            <p style="font-size: 0.85rem; color: var(--text-dim);">Select any machine asset to visualize degradation time series and failure curve.</p>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <input type="text" id="fleet-search" class="search-input" placeholder="🔍 Search Unit ID / Status...">
+            <button class="preset-btn" id="refresh-fleet-btn">🔄 Refresh Fleet</button>
+          </div>
+        </div>
+
+        <div class="fleet-table-wrapper" style="max-height: 280px; overflow-y: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Unit ID</th>
+                <th>Total Cycles</th>
+                <th>Current Status</th>
+                <th>Latest RUL</th>
+                <th>Primary Risk Pattern</th>
+                <th>Speed (RPM)</th>
+                <th>Vibration (g)</th>
+                <th>Temp (°C)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="fleet-table-body">
+              <tr><td colspan="9" style="text-align:center; padding: 24px;">Loading fleet telemetry data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Unit Degradation Chart -->
+      <div class="glass-card">
+        <div class="card-header">
+          <h2 class="card-title"><span id="chart-unit-title">Machine Unit #1 Telemetry Degradation Trajectory</span></h2>
+          <span class="card-badge" id="chart-lifespan-badge">-- Total Cycles</span>
+        </div>
+        <div class="chart-card">
+          <canvas id="telemetryChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 3: BATCH TELEMETRY SCORING ==================== -->
+    <section id="tab-batch" class="tab-content">
+      
+      <div class="glass-card" style="margin-bottom: 24px;">
+        <div class="card-header">
+          <h2 class="card-title"><span>⚡</span> High-Throughput Batch Telemetry Ingestion</h2>
+          <span class="card-badge">PRODUCTION PIPELINE</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
+          Score thousands of multi-sensor telemetry records in parallel with the trained dual-task XGBoost engine.
+        </p>
+
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <button class="preset-btn active" id="run-batch-dataset-btn" style="padding: 10px 22px;">
+            🚀 Run Batch Scoring on Fleet Dataset (16,173 records)
+          </button>
+          <a href="/static/../batch_predictions_output.csv" download="batch_predictions_output.csv" class="preset-btn" style="text-decoration: none; padding: 10px 22px;">
+            📥 Download Latest Scored CSV
+          </a>
+        </div>
+      </div>
+
+      <!-- Batch Preview Table -->
+      <div class="glass-card">
+        <div class="card-header">
+          <h2 class="card-title"><span>📋</span> Batch Scoring Output Preview</h2>
+          <span class="card-badge" id="batch-count-badge">First 100 Scored Records</span>
+        </div>
+        <div class="fleet-table-wrapper" style="max-height: 480px; overflow-y: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Unit ID</th>
+                <th>Cycle</th>
+                <th>RPM</th>
+                <th>Vib X (g)</th>
+                <th>Temp (°C)</th>
+                <th>Pressure</th>
+                <th>Current</th>
+                <th>Predicted RUL</th>
+                <th>Health Status</th>
+                <th>Diagnosed Fault</th>
+              </tr>
+            </thead>
+            <tbody id="batch-table-body">
+              <tr><td colspan="10" style="text-align:center; padding: 24px;">Click "Run Batch Scoring" to inspect preview.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 4: BENCHMARKS & METRICS ==================== -->
+    <section id="tab-benchmarks" class="tab-content">
+      
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">RUL R² Determination</div>
+          <div class="stat-val" style="color: #38bdf8;">89.17%</div>
+          <div class="stat-sub">Variance Explained</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">RUL Mean Absolute Error</div>
+          <div class="stat-val" style="color: #34d399;">14.38</div>
+          <div class="stat-sub">Operating Cycles (MAE)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Fault Mode Accuracy</div>
+          <div class="stat-val" style="color: #a855f7;">97.09%</div>
+          <div class="stat-sub">Multi-Class Diagnostic</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Weighted F1-Score</div>
+          <div class="stat-val" style="color: #f59e0b;">0.971</div>
+          <div class="stat-sub">Precision-Recall Balance</div>
+        </div>
+      </div>
+
+      <!-- Feature Importance Chart -->
+      <div class="glass-card">
+        <div class="card-header">
+          <h2 class="card-title"><span>🧬</span> Top Physics & Degradation Feature Importance (XGBoost)</h2>
+          <span class="card-badge">86 ENGINEERED FEATURES</span>
+        </div>
+        <div class="chart-card">
+          <canvas id="featureImportanceChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
